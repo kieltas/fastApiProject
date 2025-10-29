@@ -1,0 +1,26 @@
+{
+  "parts": [
+    {
+      "id": 2,
+      "name": "Klocki hamulcowe",
+      "manufacturer": "Brembo",
+      "price": 220.5,
+      "in_stock": true
+    },
+    {
+      "id": 3,
+      "name": "Świeca zapłonowa",
+      "manufacturer": "NGK",
+      "price": 25.0,
+      "in_stock": false
+    },
+    {
+      "id": 4,
+      "name": "string",
+      "manufacturer": "string",
+      "price": 0.0,
+      "in_stock": true
+    }
+  ],
+  "next_id": 5
+}

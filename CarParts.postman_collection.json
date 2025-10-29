@@ -1,0 +1,130 @@
+{
+  "info": {
+    "name": "Car Parts API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET all parts",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/parts"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Response is array', function () {",
+              "  pm.expect(pm.response.json()).to.be.an('array');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST new part",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/parts",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Tarcza hamulcowa\",\"manufacturer\":\"ATE\",\"price\":199.99,\"in_stock\":true}"
+        },
+        "header": [{"key": "Content-Type", "value": "application/json"}]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 201', function () {",
+              "  pm.response.to.have.status(201);",
+              "});",
+              "pm.test('Response contains id', function () {",
+              "  pm.expect(pm.response.json()).to.have.property('id');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET part by id",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/parts/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Has name field', function () {",
+              "  pm.expect(pm.response.json()).to.have.property('name');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT update part",
+      "request": {
+        "method": "PUT",
+        "url": "{{base_url}}/parts/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Filtr oleju (nowy)\",\"manufacturer\":\"Bosch\",\"price\":39.99,\"in_stock\":true}"
+        },
+        "header": [{"key": "Content-Type", "value": "application/json"}]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Name updated', function () {",
+              "  pm.expect(pm.response.json().name).to.include('nowy');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE part",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base_url}}/parts/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 204', function () {",
+              "  pm.response.to.have.status(204);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    }
+  ]
+}
